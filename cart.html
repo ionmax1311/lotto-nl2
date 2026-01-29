@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <base href="https://ionmax1311.github.io/lotto-nl/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winkelwagen - Lucky Day</title>
+    <meta name="description"
+        content="Bekijk uw winkelwagen met Lucky Day loten. Controleer uw bestelling en ga verder met afrekenen.">
+    <meta name="keywords" content="winkelwagen, loten, bestelling, afrekenen, lucky day">
+    <meta name="robots" content="noindex, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Winkelwagen - Lucky Day">
+    <meta property="og:description" content="Bekijk uw winkelwagen met Lucky Day loten.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            background: var(--primary-blue);
+        }
+
+        .cart-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .cart-header {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .cart-header h1 {
+            font-size: 42px;
+            color: var(--dark-blue);
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--border-gray);
+            z-index: 0;
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .progress-step:first-child {
+            align-items: flex-start;
+        }
+
+        .progress-step:last-child {
+            align-items: flex-end;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border-gray);
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-circle.completed {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .step-circle.active {
+            background: var(--dark-blue);
+            color: white;
+        }
+
+        .progress-step span {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        #cartContent {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            font-size: 28px;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .empty-cart p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            font-size: 16px;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .cart-item {
+            border-bottom: 2px solid var(--bg-light);
+            padding: 15px 0;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--dark-blue);
+        }
+
+        .item-price {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--accent-green);
+        }
+
+        .item-details {
+            margin: 8px 0;
+            color: var(--text-gray);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .item-detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .item-numbers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .number-badge {
+            background: var(--primary-blue);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-edit,
+        .btn-remove {
+            padding: 8px 16px;
+            border: 2px solid var(--border-gray);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .btn-edit:hover {
+            border-color: var(--primary-blue);
+            background: var(--bg-light);
+        }
+
+        .btn-remove {
+            color: #E74C3C;
+            border-color: #E74C3C;
+        }
+
+        .btn-remove:hover {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .cart-summary {
+            background: var(--dark-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 16px;
+            color: white;
+        }
+
+        .summary-row.total {
+            font-size: 20px;
+            font-weight: 900;
+            color: white;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-checkout:hover {
+            background: #6BC116;
+            transform: translateY(-2px);
+        }
+
+        .btn-continue {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .btn-continue:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Success Modal */
+        .success-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal-overlay.active {
+            display: flex;
+        }
+
+        .success-modal {
+            background: white;
+            border-radius: 15px;
+            padding: 50px 40px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .success-modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-gray);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .success-modal-close:hover {
+            background: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .success-icon {
+            font-size: 80px;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+
+        .success-modal h2 {
+            color: var(--accent-green);
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .success-modal p {
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-success-close {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-success-close:hover {
+            background: #6BC116;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 968px) {
+            .cart-page {
+                padding: 30px 15px;
+            }
+
+            .cart-header {
+                padding: 30px 20px;
+            }
+
+            .cart-header h1 {
+                font-size: 32px;
+                margin-bottom: 30px;
+            }
+
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-bar {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .progress-bar::before {
+                display: none;
+            }
+
+            .step-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .progress-step span {
+                font-size: 12px;
+            }
+
+            #cartContent {
+                padding: 25px 20px;
+                padding-bottom: 25px;
+            }
+
+            .cart-items {
+                padding: 20px;
+            }
+
+            .cart-summary {
+                position: static;
+                margin-top: 20px;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .item-actions {
+                flex-direction: column;
+            }
+
+            .btn-edit,
+            .btn-remove {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cart-page {
+                padding: 20px 10px;
+            }
+
+            .cart-header {
+                padding: 25px 15px;
+            }
+
+            .cart-header h1 {
+                font-size: 28px;
+                margin-bottom: 25px;
+            }
+
+            .progress-bar {
+                gap: 15px;
+            }
+
+            .step-circle {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .progress-step span {
+                font-size: 11px;
+            }
+
+            #cartContent {
+                padding: 20px 15px;
+                padding-bottom: 20px;
+            }
+
+            .cart-items {
+                padding: 15px;
+            }
+
+            .cart-summary {
+                padding: 20px;
+                position: static;
+            }
+
+            .item-title {
+                font-size: 16px;
+            }
+
+            .item-price {
+                font-size: 18px;
+            }
+
+            .item-details {
+                font-size: 13px;
+                margin: 6px 0;
+            }
+
+            .item-detail-row {
+                margin-bottom: 4px;
+            }
+
+            .number-badge {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .empty-cart {
+                padding: 40px 15px;
+            }
+
+            .empty-cart-icon {
+                font-size: 60px;
+            }
+
+            .empty-cart h2 {
+                font-size: 24px;
+            }
+
+            .summary-title {
+                font-size: 20px;
+            }
+
+            .summary-row {
+                font-size: 14px;
+            }
+
+            .summary-row.total {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Age Verification Popup (18+) -->
+    <div class="age-verification-overlay" id="ageVerificationOverlay">
+        <div class="age-verification-modal">
+            <div class="age-verification-content">
+                <div class="age-icon">🔞</div>
+                <h2>Leeftijdsverificatie</h2>
+                <p>U moet minimaal 18 jaar oud zijn om deze website te bezoeken.</p>
+                <p class="age-question">Bent u 18 jaar of ouder?</p>
+                <div class="age-buttons">
+                    <button class="age-btn age-accept" onclick="acceptAgeVerification()">Ja, ik ben 18+</button>
+                    <button class="age-btn age-decline" onclick="declineAgeVerification()">Nee, ik ben jonger dan
+                        18</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login/Register -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+            <h2>Inloggen / Registreren</h2>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label>Naam</label>
+                    <input type="text" id="userName" placeholder="Uw naam" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mailadres</label>
+                    <input type="email" id="userEmail" placeholder="uw@email.nl" required>
+                </div>
+                <div class="form-group">
+                    <label>Wachtwoord</label>
+                    <input type="password" id="userPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Doorgaan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal-overlay" id="successModal">
+        <div class="success-modal">
+            <button class="success-modal-close" onclick="closeSuccessModal()">×</button>
+            <div class="success-icon">✓</div>
+            <h2>Bestelling geplaatst!</h2>
+            <p>Bedankt voor uw bestelling. U ontvangt binnenkort een bevestiging per e-mail.</p>
+            <button class="btn-success-close" onclick="closeSuccessModal()">Sluiten</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00BFFF;stop-opacity:1"></stop>
+                            <stop offset="100%" style="stop-color:#005C99;stop-opacity:1"></stop>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#logoGradient)"></circle>
+                    <path d="M32 12 L40 28 L56 28 L44 38 L48 54 L32 44 L16 54 L20 38 L8 28 L24 28 Z" fill="#7ED321">
+                    </path>
+                    <circle cx="32" cy="32" r="8" fill="white"></circle>
+                    <text x="32" y="36" font-size="10" font-weight="bold" fill="#005C99" text-anchor="middle">€</text>
+                </svg>
+                <span>LUCKY DAY</span>
+            </a>
+            <div class="nav-actions">
+                <a href="verantwoord-spelen.html" class="age-icon-link" aria-label="18+ Verantwoord spelen"
+                    title="Verantwoord spelen (18+)">18+</a>
+                <a class="cart-icon" href="cart.html" aria-label="Winkelwagen">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="burger-menu" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <ul class="nav-menu desktop-nav">
+                <li><a href="Meespelen.html">Meespelen</a></li>
+                <li><a href="Spel.html">Spel</a></li>
+                <li><a href="Trekkingsuitslag.html">Trekkingsuitslag</a></li>
+                <li>
+                    <div class="auth-buttons-container">
+                        <div id="authButtons">
+                            <button class="btn btn-primary" onclick="openAuthModal()">Inloggen</button>
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Registreren</button>
+                        </div>
+                        <div id="userInfo" class="user-info-container hidden">
+                            <button class="user-icon-btn" onclick="toggleUserDropdown()">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div class="user-dropdown" id="userDropdown">
+                                <div class="user-dropdown-name" id="userDropdownName"></div>
+                                <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                                <button class="logout-btn"
+                                    onclick="handleLogout(); toggleUserDropdown()">Uitloggen</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="Meespelen.html" onclick="closeMobileMenu()">Meespelen</a></li>
+                <li><a href="Spel.html" onclick="closeMobileMenu()">Spel</a></li>
+                <li><a href="Trekkingsuitslag.html" onclick="closeMobileMenu()">Trekkingsuitslag</a></li>
+                <li><a href="cart.html" onclick="closeMobileMenu()">Winkelwagen</a></li>
+            </ul>
+            <div class="mobile-auth">
+                <div id="authButtonsMobile">
+                    <button class="btn btn-primary" onclick="openAuthModal(); closeMobileMenu()">Inloggen</button>
+                    <button class="btn btn-secondary" onclick="openAuthModal(); closeMobileMenu()">Registreren</button>
+                </div>
+                <div id="userInfoMobile" class="user-info-mobile hidden">
+                    <div class="user-dropdown-name" id="userDropdownNameMobile"></div>
+                    <div class="user-dropdown-email" id="userDropdownEmailMobile"></div>
+                    <button class="logout-btn" onclick="handleLogout(); closeMobileMenu()">Uitloggen</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-page">
+        <div class="cart-header">
+            <h1>Winkelwagen</h1>
+
+            <div class="progress-bar">
+                <div class="progress-step">
+                    <div class="step-circle completed">✓</div>
+                    <span>Start</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle active">2</div>
+                    <span>Winkelwagen</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">3</div>
+                    <span>Controle</span>
+                </div>
+                <div class="progress-step">
+                    <div class="step-circle">4</div>
+                    <span>Klaar</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="cartContent">
+            <div class="empty-cart">
+                <div class="empty-cart-icon">🛒</div>
+                <h2>Uw winkelwagen is leeg</h2>
+                <p style="color: var(--text-gray); margin-bottom: 2rem;">Voeg loten toe om te beginnen</p>
+                <a class="btn btn-primary" href="index.html">Ga naar loten</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section footer-about">
+                    <a href="index.html" class="footer-logo" aria-label="Staatsloterij">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00BFFF;stop-opacity:1"></stop>
+                                    <stop offset="100%" style="stop-color:#005C99;stop-opacity:1"></stop>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="32" cy="32" r="30" fill="url(#footerLogoGradient)"></circle>
+                            <path d="M32 12 L40 28 L56 28 L44 38 L48 54 L32 44 L16 54 L20 38 L8 28 L24 28 Z"
+                                fill="#7ED321"></path>
+                            <circle cx="32" cy="32" r="8" fill="white"></circle>
+                            <text x="32" y="36" font-size="10" font-weight="bold" fill="#005C99"
+                                text-anchor="middle">€</text>
+                        </svg>
+                        <span>LUCKY DAY</span>
+                    </a>
+                    <p class="footer-about-text">Doe mee met Lucky Day loterij. Bekijk uitslagen en ontdek alles over
+                        het spel.
+                        Speel verantwoord en houd het leuk.</p>
+                    <div class="age-restriction">
+                        <span style="font-size: 1.5rem;">18+</span>
+                        <span>Wat kost gokken jou? Stop op tijd.</span>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Hoofdmenu</h4>
+                    <ul>
+                        <li><a href="Meespelen.html">Meespelen</a></li>
+                        <li><a href="Spel.html">Spel</a></li>
+                        <li><a href="Trekkingsuitslag.html">Trekkingsuitslag</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Reglementen &amp; Beleid</h4>
+                    <ul>
+                        <li><a href="Deelnemersreglement.html">Deelnemersreglement</a></li>
+                        <li><a href="verantwoord-spelen.html">Verantwoord spelen</a></li>
+                        <li><a href="Trekkingsprocedures.html">Trekkingsprocedures</a></li>
+                        <li><a href="Gedragscodes.html">Gedragscodes</a></li>
+                        <li><a href="Cookies.html">Cookies</a></li>
+                        <li><a href="Privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Goede doelen</h4>
+                    <p class="footer-text">Met jouw loten steun je o.a. deze goede doelen:</p>
+                    <div class="benefactors-logos" aria-label="Goede doelen logo's">
+                        <img src="img/logo-hersenstichting.svg" alt="Hersenstichting">
+                        <img src="img/logo-aidsfonds.svg" alt="Aidsfonds">
+                        <img src="img/logo-kwf.svg" alt="KWF">
+                        <img src="img/logo-hetcultuurfonds.svg" alt="Het Cultuurfonds">
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Voor het organiseren van de Staatsloterij is vergunning verleend door de Kansspelautoriteit.</p>
+                <div class="trustmarks" aria-label="Trustmarks">
+                    <img src="img/logo-privacy-waarborg.png" alt="Privacy Waarborg">
+                    <img src="img/logo-world-lottery-association-certification.jpg"
+                        alt="World Lottery Association Certification">
+                    <img src="img/logo-european-lotteries-certification.jpg" alt="European Lotteries Certification">
+                </div>
+                <p style="margin-top: 1rem;">© 2026 Nederlandse Loterij. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function loadCart() {
+            // Migrate old cartData to new cartItems format if needed
+            const oldCartData = localStorage.getItem('cartData');
+            if (oldCartData && !localStorage.getItem('cartItems')) {
+                try {
+                    const oldData = JSON.parse(oldCartData);
+                    const cartItems = [oldData];
+                    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                    localStorage.removeItem('cartData');
+                } catch (e) {
+                    localStorage.removeItem('cartData');
+                }
+            }
+
+            const cartItemsJson = localStorage.getItem('cartItems');
+            const container = document.getElementById('cartContent');
+
+            if (!cartItemsJson) {
+                // Sync cart count with actual data - if no cart items, reset count
+                localStorage.setItem('cartCount', '0');
+                const cartCountEl = document.getElementById('cartCount');
+                if (cartCountEl) {
+                    cartCountEl.textContent = '0';
+                }
+
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Uw winkelwagen is leeg</h2>
+                        <p style="color: var(--text-gray); margin-bottom: 2rem;">Voeg loten toe om te beginnen</p>
+                        <a class="btn btn-primary" href="index.html">Ga naar loten</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let cartItems;
+            try {
+                cartItems = JSON.parse(cartItemsJson);
+            } catch (e) {
+                localStorage.removeItem('cartItems');
+                localStorage.setItem('cartCount', '0');
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Uw winkelwagen is leeg</h2>
+                        <p style="color: var(--text-gray); margin-bottom: 2rem;">Voeg loten toe om te beginnen</p>
+                        <a class="btn btn-primary" href="index.html">Ga naar loten</a>
+                    </div>
+                `;
+                return;
+            }
+
+            if (cartItems.length === 0) {
+                localStorage.setItem('cartCount', '0');
+                const cartCountEl = document.getElementById('cartCount');
+                if (cartCountEl) {
+                    cartCountEl.textContent = '0';
+                }
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h2>Uw winkelwagen is leeg</h2>
+                        <p style="color: var(--text-gray); margin-bottom: 2rem;">Voeg loten toe om te beginnen</p>
+                        <a class="btn btn-primary" href="index.html">Ga naar loten</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sync cart count
+            localStorage.setItem('cartCount', cartItems.length.toString());
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) {
+                cartCountEl.textContent = cartItems.length;
+            }
+
+            // Calculate total price
+            let totalPrice = 0;
+            cartItems.forEach(item => {
+                const priceStr = item.price.replace('€', '').replace(',', '.').replace(' / WEEK', '');
+                totalPrice += parseFloat(priceStr) || 0;
+            });
+
+            // Generate cart items HTML
+            const itemsHTML = cartItems.map((item, index) => {
+                return `
+                    <div class="cart-item">
+                        <div class="item-header">
+                            <div class="item-title">Lucky Day Loten</div>
+                            <div class="item-price">${item.price}</div>
+                        </div>
+                        
+                        <div class="item-details">
+                            <div class="item-detail-row">
+                                <span><strong>Aantal loten:</strong></span>
+                                <span>${item.lotCount} lot${item.lotCount > 1 ? 'en' : ''}</span>
+                            </div>
+                            <div class="item-detail-row">
+                                <span><strong>Trekkingen:</strong></span>
+                                <span>${item.drawings}</span>
+                            </div>
+                            <div class="item-detail-row">
+                                <span><strong>Start datum:</strong></span>
+                                <span>${item.date}</span>
+                            </div>
+                            <div class="item-detail-row">
+                                <span><strong>Prijs per lot:</strong></span>
+                                <span>€${item.bet.toFixed(2).replace('.', ',')}</span>
+                            </div>
+                            <div class="item-detail-row">
+                                <span><strong>Prijzenpot:</strong></span>
+                                <span>€${item.prize.toLocaleString('nl-NL')}</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 10px;">
+                            <strong>Geselecteerde nummers:</strong>
+                        </div>
+                        <div class="item-numbers">
+                            ${item.numbers.map(num => `<span class="number-badge">${num}</span>`).join('')}
+                        </div>
+
+                            <div class="item-actions">
+                            <button class="btn-edit" onclick="editCartItem(${index})">
+                                ✏️ Bewerken
+                            </button>
+                            <button class="btn-remove" onclick="removeFromCart(${index})">
+                                🗑️ Verwijderen
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Format total price
+            const formattedTotal = `€${totalPrice.toFixed(2).replace('.', ',')}`;
+
+            container.innerHTML = `
+                <div class="cart-content">
+                    <div class="cart-items">
+                        ${itemsHTML}
+                    </div>
+
+                    <div class="cart-summary">
+                        <div class="summary-title">Overzicht</div>
+                        
+                        <div class="summary-row">
+                            <span>Subtotaal</span>
+                            <span>${formattedTotal}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>BTW (0%)</span>
+                            <span>€0,00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Totaal</span>
+                            <span>${formattedTotal}</span>
+                        </div>
+
+                        <button class="btn-checkout" onclick="checkout()">
+                            AFREKENEN
+                        </button>
+                        <button class="btn-continue" onclick="window.location.href='index.html'">
+                            Verder winkelen
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function removeFromCart(index) {
+            const cartItemsJson = localStorage.getItem('cartItems');
+            if (!cartItemsJson) {
+                loadCart();
+                return;
+            }
+
+            try {
+                const cartItems = JSON.parse(cartItemsJson);
+
+                // Remove item at index
+                if (index >= 0 && index < cartItems.length) {
+                    cartItems.splice(index, 1);
+
+                    // Update cart
+                    if (cartItems.length === 0) {
+                        localStorage.removeItem('cartItems');
+                        localStorage.setItem('cartCount', '0');
+                    } else {
+                        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                        localStorage.setItem('cartCount', cartItems.length.toString());
+                    }
+
+                    // Update cart count in header
+                    const cartCountEl = document.getElementById('cartCount');
+                    if (cartCountEl) {
+                        cartCountEl.textContent = cartItems.length;
+                    }
+                }
+            } catch (e) {
+                localStorage.removeItem('cartItems');
+                localStorage.setItem('cartCount', '0');
+            }
+
+            // Reload cart
+            loadCart();
+        }
+
+        function checkout() {
+            // Check if user is logged in
+            const userName = localStorage.getItem('userName');
+            const userEmail = localStorage.getItem('userEmail');
+
+            if (!userName || !userEmail) {
+                // User not logged in - open login modal
+                openAuthModal();
+                // Store that checkout was attempted
+                localStorage.setItem('pendingCheckout', 'true');
+                return;
+            }
+
+            // User is logged in - show success modal
+            showSuccessModal();
+        }
+
+        function showSuccessModal() {
+            // Clear cart
+            localStorage.removeItem('cartItems');
+            localStorage.setItem('cartCount', '0');
+            const cartCountEl = document.getElementById('cartCount');
+            if (cartCountEl) {
+                cartCountEl.textContent = '0';
+            }
+
+            // Show success modal
+            const successModal = document.getElementById('successModal');
+            if (successModal) {
+                successModal.classList.add('active');
+            }
+
+            // Reload cart to show empty state
+            setTimeout(() => {
+                loadCart();
+            }, 100);
+        }
+
+        function closeSuccessModal() {
+            const successModal = document.getElementById('successModal');
+            if (successModal) {
+                successModal.classList.remove('active');
+            }
+            // Redirect to home page
+            window.location.href = 'index.html';
+        }
+
+        // Make functions globally accessible
+        window.showSuccessModal = showSuccessModal;
+        window.closeSuccessModal = closeSuccessModal;
+
+        // Close success modal when clicking outside
+        document.addEventListener('click', function (event) {
+            const successModal = document.getElementById('successModal');
+            if (successModal && successModal.classList.contains('active') && event.target === successModal) {
+                closeSuccessModal();
+            }
+        });
+
+        function editCartItem(index) {
+            const cartItemsJson = localStorage.getItem('cartItems');
+            if (!cartItemsJson) return;
+
+            try {
+                const cartItems = JSON.parse(cartItemsJson);
+                if (index >= 0 && index < cartItems.length) {
+                    const item = cartItems[index];
+
+                    // Save item data for editing
+                    localStorage.setItem('editItemData', JSON.stringify(item));
+                    localStorage.setItem('editItemIndex', index.toString());
+
+                    // Redirect to main page
+                    window.location.href = 'index.html';
+                }
+            } catch (e) {
+                console.error('Error loading cart item for editing:', e);
+            }
+        }
+
+        // Load cart on page load
+        document.addEventListener('DOMContentLoaded', function () {
+            loadCart();
+        });
+    </script>
+
+    <!-- Cookie Policy Popup -->
+    <div class="cookie-popup" id="cookiePopup">
+        <div class="cookie-popup-content">
+            <p class="cookie-text">We gebruiken cookies om uw ervaring te verbeteren. Door verder te gaan, gaat u
+                akkoord met ons gebruik van cookies.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accepteren</button>
+                <button class="cookie-btn cookie-decline" onclick="declineCookies()">Afwijzen</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

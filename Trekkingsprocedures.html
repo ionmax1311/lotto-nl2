@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <base href="https://ionmax1311.github.io/lotto-nl/" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trekkingsprocedures - Lucky Day</title>
+    <meta name="description"
+        content="Lees hoe de trekkingen van Lucky Day worden uitgevoerd. Transparante procedures en fair play garanties.">
+    <meta name="keywords" content="trekkingsprocedures, trekking, procedures, transparantie, fair play">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Trekkingsprocedures - Lucky Day">
+    <meta property="og:description" content="Lees hoe de trekkingen van Lucky Day worden uitgevoerd.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .page-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .page-hero {
+            background: var(--dark-blue);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .page-hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .page-hero p {
+            font-size: 20px;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-section h2 {
+            font-size: 32px;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .content-section h3 {
+            font-size: 24px;
+            color: var(--dark-blue);
+            margin: 30px 0 15px;
+            font-weight: 800;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .content-section ul {
+            margin: 20px 0;
+            padding-left: 30px;
+        }
+
+        .content-section li {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+        }
+
+        .content-section li strong {
+            color: var(--dark-blue);
+        }
+
+        .highlight-box {
+            background: var(--bg-light);
+            border-left: 5px solid var(--accent-green);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 10px;
+        }
+
+        .highlight-box strong {
+            color: var(--dark-blue);
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Age Verification Popup (18+) -->
+    <div class="age-verification-overlay" id="ageVerificationOverlay">
+        <div class="age-verification-modal">
+            <div class="age-verification-content">
+                <div class="age-icon">🔞</div>
+                <h2>Leeftijdsverificatie</h2>
+                <p>U moet minimaal 18 jaar oud zijn om deze website te bezoeken.</p>
+                <p class="age-question">Bent u 18 jaar of ouder?</p>
+                <div class="age-buttons">
+                    <button class="age-btn age-accept" onclick="acceptAgeVerification()">Ja, ik ben 18+</button>
+                    <button class="age-btn age-decline" onclick="declineAgeVerification()">Nee, ik ben jonger dan
+                        18</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login/Register -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+            <h2>Inloggen / Registreren</h2>
+            <form id="authForm" onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <label>Naam</label>
+                    <input type="text" id="userName" placeholder="Uw naam" required>
+                </div>
+                <div class="form-group">
+                    <label>E-mailadres</label>
+                    <input type="email" id="userEmail" placeholder="uw@email.nl" required>
+                </div>
+                <div class="form-group">
+                    <label>Wachtwoord</label>
+                    <input type="password" id="userPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Doorgaan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00BFFF;stop-opacity:1"></stop>
+                            <stop offset="100%" style="stop-color:#005C99;stop-opacity:1"></stop>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="30" fill="url(#logoGradient)"></circle>
+                    <path d="M32 12 L40 28 L56 28 L44 38 L48 54 L32 44 L16 54 L20 38 L8 28 L24 28 Z" fill="#7ED321">
+                    </path>
+                    <circle cx="32" cy="32" r="8" fill="white"></circle>
+                    <text x="32" y="36" font-size="10" font-weight="bold" fill="#005C99" text-anchor="middle">€</text>
+                </svg>
+                <span>LUCKY DAY</span>
+            </a>
+            <div class="nav-actions">
+                <a href="verantwoord-spelen.html" class="age-icon-link" aria-label="18+ Verantwoord spelen"
+                    title="Verantwoord spelen (18+)">18+</a>
+                <a class="cart-icon" href="cart.html" aria-label="Winkelwagen">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+                <div class="burger-menu" onclick="toggleMobileMenu()">
+                    <span></span><span></span><span></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <ul class="nav-menu desktop-nav">
+                <li><a href="Meespelen.html">Meespelen</a></li>
+                <li><a href="Spel.html">Spel</a></li>
+                <li><a href="Trekkingsuitslag.html">Trekkingsuitslag</a></li>
+                <li>
+                    <div class="auth-buttons-container">
+                        <div id="authButtons">
+                            <button class="btn btn-primary" onclick="openAuthModal()">Inloggen</button>
+                            <button class="btn btn-secondary" onclick="openAuthModal()">Registreren</button>
+                        </div>
+                        <div id="userInfo" class="user-info-container hidden">
+                            <button class="user-icon-btn" onclick="toggleUserDropdown()">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z">
+                                    </path>
+                                </svg>
+                            </button>
+                            <div class="user-dropdown" id="userDropdown">
+                                <div class="user-dropdown-name" id="userDropdownName"></div>
+                                <div class="user-dropdown-email" id="userDropdownEmail"></div>
+                                <button class="logout-btn"
+                                    onclick="handleLogout(); toggleUserDropdown()">Uitloggen</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="Meespelen.html" onclick="closeMobileMenu()">Meespelen</a></li>
+                <li><a href="Spel.html" onclick="closeMobileMenu()">Spel</a></li>
+                <li><a href="Trekkingsuitslag.html" onclick="closeMobileMenu()">Trekkingsuitslag</a></li>
+                <li><a href="cart.html" onclick="closeMobileMenu()">Winkelwagen</a></li>
+            </ul>
+            <div class="mobile-auth">
+                <div id="authButtonsMobile">
+                    <button class="btn btn-primary" onclick="openAuthModal(); closeMobileMenu()">Inloggen</button>
+                    <button class="btn btn-secondary" onclick="openAuthModal(); closeMobileMenu()">Registreren</button>
+                </div>
+                <div id="userInfoMobile" class="user-info-mobile hidden">
+                    <div class="user-dropdown-name" id="userDropdownNameMobile"></div>
+                    <div class="user-dropdown-email" id="userDropdownEmailMobile"></div>
+                    <button class="logout-btn" onclick="handleLogout(); closeMobileMenu()">Uitloggen</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-content">
+        <div class="page-hero">
+            <h1>Trekkingsprocedures</h1>
+            <p>Hoe worden de trekkingen uitgevoerd en gecontroleerd</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Trekkingsproces</h2>
+            <p>
+                Elke dag om 19:00 uur wordt er een officiële trekking gehouden voor de Lucky Day loterij.
+                Het trekkingsproces is volledig geautomatiseerd en wordt uitgevoerd volgens strikte procedures
+                om eerlijkheid en transparantie te waarborgen.
+            </p>
+
+            <div class="highlight-box">
+                <strong>Transparantie:</strong><br>
+                Alle trekkingen worden uitgevoerd met gecertificeerde random number generators (RNG) die
+                voldoen aan de hoogste internationale standaarden voor kansspelen.
+            </div>
+
+            <h3>Voorbereiding</h3>
+            <ul>
+                <li><strong>Tijdstip:</strong> De trekking vindt plaats om precies 19:00 uur Nederlandse tijd</li>
+                <li><strong>Deelnamesluiting:</strong> Deelnames sluiten 5 minuten voor de trekking</li>
+                <li><strong>Systeemcontrole:</strong> Voor elke trekking wordt het systeem gecontroleerd</li>
+            </ul>
+
+            <h3>Uitvoering</h3>
+            <p>
+                De trekking wordt automatisch uitgevoerd door een gecertificeerd random number generator systeem.
+                De winnende getallen worden direct na de trekking bekendgemaakt en zijn voor iedereen zichtbaar
+                op onze website.
+            </p>
+
+            <h3>Controle en verificatie</h3>
+            <p>
+                Elke trekking wordt gecontroleerd door onafhankelijke auditors en de resultaten worden
+                geverifieerd voordat ze definitief worden gemaakt. Alle trekkingen worden opgeslagen voor
+                controle en verificatie doeleinden.
+            </p>
+
+            <h3>Bekendmaking van resultaten</h3>
+            <p>
+                Direct na de trekking worden de winnende getallen automatisch gepubliceerd op onze website.
+                Alle deelnemers kunnen de resultaten direct bekijken en controleren of hun loten prijzen hebben
+                gewonnen. De resultaten blijven permanent beschikbaar in het archief.
+            </p>
+
+            <h3>Prijsuitkering</h3>
+            <p>
+                Winnaars worden automatisch op de hoogte gesteld via e-mail. Kleine prijzen worden direct
+                uitgekeerd op het geregistreerde account. Voor grotere prijzen nemen wij contact op voor
+                verificatie en verdere afhandeling volgens onze uitkeringsprocedures.
+            </p>
+
+            <h3>Klachten en bezwaren</h3>
+            <p>
+                Mocht u vragen hebben over een trekking of een bezwaar willen indienen, dan kunt u contact
+                met ons opnemen via de contactgegevens op onze website. Alle klachten worden serieus genomen
+                en volgens onze interne procedures behandeld.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-section footer-about">
+                    <a href="index.html" class="footer-logo" aria-label="Staatsloterij">
+                        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#00BFFF;stop-opacity:1"></stop>
+                                    <stop offset="100%" style="stop-color:#005C99;stop-opacity:1"></stop>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="32" cy="32" r="30" fill="url(#footerLogoGradient)"></circle>
+                            <path d="M32 12 L40 28 L56 28 L44 38 L48 54 L32 44 L16 54 L20 38 L8 28 L24 28 Z"
+                                fill="#7ED321"></path>
+                            <circle cx="32" cy="32" r="8" fill="white"></circle>
+                            <text x="32" y="36" font-size="10" font-weight="bold" fill="#005C99"
+                                text-anchor="middle">€</text>
+                        </svg>
+                        <span>LUCKY DAY</span>
+                    </a>
+                    <p class="footer-about-text">Doe mee met Lucky Day loterij. Bekijk uitslagen en ontdek alles over
+                        het spel.
+                        Speel verantwoord en houd het leuk.</p>
+                    <div class="age-restriction">
+                        <span style="font-size: 1.5rem;">18+</span>
+                        <span>Wat kost gokken jou? Stop op tijd.</span>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Hoofdmenu</h4>
+                    <ul>
+                        <li><a href="Meespelen.html">Meespelen</a></li>
+                        <li><a href="Spel.html">Spel</a></li>
+                        <li><a href="Trekkingsuitslag.html">Trekkingsuitslag</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Reglementen &amp; Beleid</h4>
+                    <ul>
+                        <li><a href="Deelnemersreglement.html">Deelnemersreglement</a></li>
+                        <li><a href="verantwoord-spelen.html">Verantwoord spelen</a></li>
+                        <li><a href="Trekkingsprocedures.html">Trekkingsprocedures</a></li>
+                        <li><a href="Gedragscodes.html">Gedragscodes</a></li>
+                        <li><a href="Cookies.html">Cookies</a></li>
+                        <li><a href="Privacy.html">Privacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Goede doelen</h4>
+                    <p class="footer-text">Met jouw loten steun je o.a. deze goede doelen:</p>
+                    <div class="benefactors-logos" aria-label="Goede doelen logo's">
+                        <img src="img/logo-hersenstichting.svg" alt="Hersenstichting">
+                        <img src="img/logo-aidsfonds.svg" alt="Aidsfonds">
+                        <img src="img/logo-kwf.svg" alt="KWF">
+                        <img src="img/logo-hetcultuurfonds.svg" alt="Het Cultuurfonds">
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Voor het organiseren van de Staatsloterij is vergunning verleend door de Kansspelautoriteit.</p>
+                <div class="trustmarks" aria-label="Trustmarks">
+                    <img src="img/logo-privacy-waarborg.png" alt="Privacy Waarborg">
+                    <img src="img/logo-world-lottery-association-certification.jpg"
+                        alt="World Lottery Association Certification">
+                    <img src="img/logo-european-lotteries-certification.jpg" alt="European Lotteries Certification">
+                </div>
+                <p style="margin-top: 1rem;">© 2026 Nederlandse Loterij. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+    <!-- Cookie Policy Popup -->
+    <div class="cookie-popup" id="cookiePopup">
+        <div class="cookie-popup-content">
+            <p class="cookie-text">We gebruiken cookies om uw ervaring te verbeteren. Door verder te gaan, gaat u
+                akkoord met ons gebruik van cookies.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Accepteren</button>
+                <button class="cookie-btn cookie-decline" onclick="declineCookies()">Afwijzen</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
